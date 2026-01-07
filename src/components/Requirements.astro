@@ -1,0 +1,105 @@
+---
+
+---
+
+<section id="requirements" class="section-padding">
+    <div class="container">
+        <h2 class="section-title text-center">募集要項</h2>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-number">01</div>
+                <h3>15歳〜24歳の女性</h3>
+                <p>日本国内在住の方。<br />※未成年は保護者の同意必須</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">02</div>
+                <h3>顔出しOK</h3>
+                <p>2.5次元ですが、後に顔出し活動の可能性があります。</p>
+            </div>
+
+            <div class="card">
+                <div class="card-number">03</div>
+                <h3>未経験・副業OK</h3>
+                <p>基本在宅OK。学校や仕事との両立も応援します！</p>
+            </div>
+        </div>
+
+        <p class="supplement text-center">
+            詳しい応募条件や注意事項は応募フォーム内に記載しています。
+        </p>
+    </div>
+</section>
+
+<style>
+    #requirements {
+        background: linear-gradient(to bottom, transparent, #fff0f5 50%, white);
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: var(--spacing-lg);
+        font-size: 2.5rem;
+        color: var(--color-primary);
+        font-weight: 800;
+    }
+
+    /* Redundant English removed */
+
+    .cards-grid {
+        display: grid;
+        gap: var(--spacing-md);
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md);
+        text-align: center;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 3px solid transparent;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-pop);
+        border-color: var(--color-primary);
+    }
+
+    .card-number {
+        font-family: var(--font-heading);
+        font-size: 5rem;
+        color: rgba(255, 94, 158, 0.1);
+        position: absolute;
+        top: -20px;
+        right: 0;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .card h3 {
+        font-size: 1.6rem;
+        color: var(--color-text);
+        margin-bottom: var(--spacing-sm);
+        position: relative;
+        z-index: 2;
+    }
+
+    .card p {
+        font-size: 1.1rem;
+        color: #666;
+        position: relative;
+        z-index: 2;
+    }
+
+    .supplement {
+        margin-top: var(--spacing-lg);
+        color: #666;
+        font-weight: bold;
+    }
+</style>

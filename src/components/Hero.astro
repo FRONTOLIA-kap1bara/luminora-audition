@@ -1,0 +1,378 @@
+---
+
+---
+
+<section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+        <!-- Decor Elements (CSS Shapes instead of images/emojis) -->
+        <div class="decorations">
+            <div class="shape circle-blur c1"></div>
+            <div class="shape circle-blur c2"></div>
+            <div class="shape sparkle s1"></div>
+            <div class="shape sparkle s2"></div>
+        </div>
+
+        <div class="text-content">
+            <p class="catch-copy" data-animate>感情が、光になる瞬間。</p>
+
+            <div class="title-wrapper" data-animate>
+                <h2 class="sub-title">2.5次元アイドル</h2>
+                <h1 class="main-title">
+                    LUM!NØRA<br /><span class="jp-title">オーディション</span>
+                </h1>
+            </div>
+
+            <div class="description-box" data-animate>
+                <p>
+                    無名事務所「FRONTOLIAエンターテインメント」と<br />
+                    2.5次元アイドル「LUM!NØRA」を<br
+                        class="sp-break"
+                    />ともに有名にしませんか？
+                </p>
+            </div>
+
+            <div class="cta-wrapper" data-animate>
+                <a
+                    href="https://form.run/@luminora-audition"
+                    class="hero-cta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    応募する
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <span>SCROLL</span>
+        <div class="arrow"></div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Initial Animation
+    const tl = gsap.timeline();
+
+    tl.from(".hero-bg", {
+        duration: 2,
+        scale: 1.1,
+        opacity: 0,
+        ease: "power2.out",
+    })
+        .from(
+            "[data-animate]",
+            {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.15,
+                ease: "back.out(1.5)",
+            },
+            "-=1.5",
+        )
+        .from(
+            ".shape",
+            {
+                scale: 0,
+                opacity: 0,
+                duration: 1.5,
+                stagger: 0.2,
+                ease: "elastic.out(1, 0.5)",
+            },
+            "-=1",
+        );
+
+    // Floating background circles
+    gsap.to(".c1", {
+        y: -30,
+        x: 20,
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+    });
+    gsap.to(".c2", {
+        y: 20,
+        x: -10,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+    });
+    gsap.to(".s1", {
+        rotation: 180,
+        scale: 1.2,
+        duration: 3,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+    });
+</script>
+
+<style>
+    .hero {
+        position: relative;
+        min-height: 100vh; /* Full viewport height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 80px 0;
+    }
+
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Background image handled by Layout.astro for perfect alignment */
+        z-index: -1;
+    }
+
+    /* Bright overlay to ensure text pops */
+    .hero-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.6) 0%,
+            rgba(255, 245, 249, 0.3) 100%
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 100%;
+    }
+
+    .catch-copy {
+        font-size: 1.8rem; /* Increased size */
+        color: var(--color-primary);
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        margin-bottom: var(--spacing-xs);
+        text-shadow: 2px 2px 0px #fff;
+    }
+
+    .title-wrapper {
+        margin-bottom: var(--spacing-md);
+        position: relative;
+        display: inline-block;
+    }
+
+    .sub-title {
+        font-size: 2rem;
+        color: var(--color-secondary);
+        margin-bottom: -15px;
+        letter-spacing: 0.1em;
+        position: relative;
+        z-index: 2;
+        text-shadow: 2px 2px 0 #fff;
+    }
+
+    .main-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 6rem; /* Massive title */
+        line-height: 1;
+        background: linear-gradient(to bottom, #ff90bc, #ff5e9e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(4px 4px 0px #ffffff)
+            drop-shadow(0px 4px 15px rgba(255, 94, 158, 0.4));
+        margin-bottom: 0;
+        letter-spacing: -0.02em;
+    }
+
+    .jp-title {
+        font-family: "M PLUS Rounded 1c", sans-serif;
+        font-size: 3.5rem;
+        -webkit-text-fill-color: var(--color-primary); /* Fallback */
+        display: block;
+        margin-top: -10px;
+    }
+
+    .description-box {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        display: inline-block;
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 30px rgba(255, 126, 179, 0.15);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .description-box p {
+        font-weight: 700;
+        color: #444;
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    .hero-cta {
+        display: inline-block;
+        background: var(--color-primary);
+        color: white;
+        font-size: 1.4rem;
+        font-weight: bold;
+        padding: 1.2rem 4rem;
+        border-radius: 50px;
+        box-shadow: 0 5px 20px rgba(255, 94, 158, 0.5);
+        transition: all 0.2s ease;
+        border: 3px solid white;
+    }
+
+    .hero-cta:hover {
+        transform: translateY(-5px);
+        background: #ff4081;
+        box-shadow: 0 10px 25px rgba(255, 64, 129, 0.6);
+    }
+
+    /* Decorations */
+    .decorations .shape {
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .circle-blur {
+        border-radius: 50%;
+        filter: blur(50px);
+    }
+
+    .c1 {
+        width: 400px;
+        height: 400px;
+        background: #ffd1e3;
+        top: -150px;
+        left: -100px;
+        opacity: 0.6;
+    }
+    .c2 {
+        width: 450px;
+        height: 450px;
+        background: #c9f0ff;
+        bottom: -150px;
+        right: -100px;
+        opacity: 0.6;
+    }
+
+    .sparkle {
+        width: 40px;
+        height: 40px;
+        background: #ffd93d;
+        clip-path: polygon(
+            50% 0%,
+            61% 35%,
+            98% 35%,
+            68% 57%,
+            79% 91%,
+            50% 70%,
+            21% 91%,
+            32% 57%,
+            2% 35%,
+            39% 35%
+        );
+    }
+
+    .s1 {
+        top: 15%;
+        right: 15%;
+        width: 50px;
+        height: 50px;
+        opacity: 0.8;
+    }
+    .s2 {
+        bottom: 25%;
+        left: 10%;
+        width: 30px;
+        height: 30px;
+        opacity: 0.6;
+        background: #7af0ff;
+    }
+
+    .sp-break {
+        display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero {
+            padding: 60px 0;
+        }
+        .main-title {
+            font-size: 3.8rem;
+        } /* Adjusted for mobile */
+        .jp-title {
+            font-size: 2.2rem;
+        }
+        .sub-title {
+            font-size: 1.4rem;
+        }
+        .catch-copy {
+            font-size: 1.2rem;
+        }
+        .sp-break {
+            display: inline;
+        }
+        .description-box {
+            padding: 1.5rem;
+            width: 95%;
+        }
+        .description-box p {
+            font-size: 1rem;
+        }
+
+        .hero-bg {
+            background-position: 70% center; /* Adjust to show character parts if visible */
+        }
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--color-primary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+    .scroll-indicator .arrow {
+        width: 20px;
+        height: 20px;
+        border-right: 3px solid var(--color-primary);
+        border-bottom: 3px solid var(--color-primary);
+        transform: rotate(45deg);
+        animation: scroll 2s infinite;
+    }
+
+    @keyframes scroll {
+        0% {
+            transform: rotate(45deg) translate(0, 0);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: rotate(45deg) translate(10px, 10px);
+            opacity: 0;
+        }
+    }
+</style>
