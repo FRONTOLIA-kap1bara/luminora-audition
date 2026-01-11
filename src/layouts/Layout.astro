@@ -73,4 +73,17 @@ const { title } = Astro.props;
 		opacity: 1;
 		pointer-events: none;
 	}
+
+	/* モバイル表示時は全体背景をグラデーションに変更 */
+	@media (max-width: 768px) {
+		.fixed-bg {
+			background-image: none;
+			background: linear-gradient(
+				180deg,
+				#fff5f9 0%,
+				#ffe8f0 50%,
+				#fff0f5 100%
+			);
+		}
+	}
 </style>

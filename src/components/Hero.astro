@@ -310,32 +310,64 @@
     @media (max-width: 768px) {
         .hero {
             padding: 60px 0;
+            min-height: auto;
+            padding-bottom: 80px;
         }
-        .main-title {
-            font-size: 3.8rem;
-        } /* Adjusted for mobile */
-        .jp-title {
-            font-size: 2.2rem;
+
+        /* モバイル時のみヒーローセクションに背景画像を適用 */
+        .hero-bg {
+            background-image: url("/images/haikei-luminora.jpg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center top;
         }
-        .sub-title {
-            font-size: 1.4rem;
+
+        .text-content {
+            padding-top: 20px;
         }
+
         .catch-copy {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
         }
+
+        .title-wrapper {
+            margin-bottom: 2rem;
+        }
+
+        .sub-title {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+        }
+
+        .main-title {
+            font-size: 3.2rem;
+            line-height: 1.1;
+        }
+
+        .jp-title {
+            font-size: 2rem;
+            margin-top: 5px;
+        }
+
         .sp-break {
             display: inline;
         }
+
         .description-box {
-            padding: 1.5rem;
+            padding: 1.2rem 1rem;
             width: 95%;
-        }
-        .description-box p {
-            font-size: 1rem;
+            margin-bottom: 2rem;
         }
 
-        .hero-bg {
-            background-position: 70% center; /* Adjust to show character parts if visible */
+        .description-box p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            font-size: 1.2rem;
+            padding: 1rem 3rem;
         }
     }
 
